@@ -94,3 +94,11 @@ dummy_confusion_matrix:
   type: matplotlib.MatplotlibDataset
   filepath: data/08_reporting/dummy_confusion_matrix.png
   versioned: true
+
+selected_features:
+  type: pandas.ParquetDataset
+  filepath: data/04_feature/selected_features.parquet
+
+scaled_features:
+  type: pandas.ParquetDataset
+  filepath: data/04_feature/scaled_features.parquet
