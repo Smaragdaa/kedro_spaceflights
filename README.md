@@ -98,3 +98,16 @@ To automatically strip out all output cell contents before committing to `git`, 
 ## Package your Kedro project
 
 [Further information about building project documentation and packaging your project](https://docs.kedro.org/en/stable/tutorial/package_a_project.html)
+
+
+# Feature Engineering Extension
+
+For this project, I used the Kedro Spaceflights starter project and added a new pipeline called `feature_engineering`.
+
+The pipeline has two nodes. The first one, `select_features`, keeps 8 numerical features related to the shuttles, companies and customer reviews. I also kept the `shuttle_id` column so I can identify each shuttle later.
+
+The second node, `scale_features`, uses `StandardScaler` to scale the 8 selected features. This makes sure that all features are on a similar scale, with a mean close to 0 and a standard deviation close to 1.
+
+I also added the new datasets to `catalog.yml` and used the tag `fe` so I can run the pipeline separately with `kedro run --tags=fe`.
+
+The pipeline ran successfully and created two outputs: `selected_features` and `scaled_features`. Both contain 6,027 rows, and the scaled dataset has 9 columns, including the shuttle ID.
